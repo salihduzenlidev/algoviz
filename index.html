@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoViz Pro | İnteraktif Algoritma Laboratuvarı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Algo<span>Viz</span> <small>PRO</small></div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="pathfinding">Yol Bulma (Pathfinding)</button>
+      <button class="tab-btn" data-tab="sorting">Sıralama (Sorting)</button>
+      <button class="tab-btn" data-tab="race">Yarış Modu (Benchmark)</button>
+    </nav>
+    <div class="header-right">
+      <button id="btn-sound" class="icon-btn" title="Web Audio Ses Efektleri">🔊 Ses: Açık</button>
+      <div class="stats" id="stats-panel">
+        <span>Adım: <strong id="step-count">0</strong></span>
+        <span id="cost-wrapper">Maliyet: <strong id="cost-count">0</strong></span>
+        <span>Süre: <strong id="time-count">0 ms</strong></span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="pathfinding-section" class="tab-content active">
+      <div class="controls">
+        <select id="path-algo">
+          <option value="astar">A* (A-Star Sezgisel) — En Akıllı</option>
+          <option value="dijkstra">Dijkstra — Ağırlıklı En Kısa Yol</option>
+          <option value="bfs">Breadth-First Search (BFS) — Ağırlıksız</option>
+          <option value="dfs">Depth-First Search (DFS) — Derinlik Öncelikli</option>
+        </select>
+        <button id="btn-run-path" class="primary">Yolu Bul</button>
+        <button id="btn-stop-path" class="danger" disabled>Durdur</button>
+        <button id="btn-maze">Labirent Üret (DFS)</button>
+        <button id="btn-add-weights">Engebe Ekle (5x)</button>
+        <button id="btn-reset-path">Yolu Sıfırla</button>
+        <button id="btn-clear-walls">Temizle</button>
+      </div>
+      <div class="legend">
+        <span><i class="dot start"></i> Başlangıç (Sürükle)</span>
+        <span><i class="dot end"></i> Hedef (Sürükle)</span>
+        <span><i class="dot wall"></i> Duvar</span>
+        <span><i class="dot weight"></i> Zorlu Zemin (5x)</span>
+        <span><i class="dot visited"></i> Taranan Düğüm</span>
+        <span><i class="dot path"></i> En Kısa Rota</span>
+      </div>
+      <div id="grid-container"></div>
+      <div class="info-card" id="path-info-card"></div>
+    </section>
+    <section id="sorting-section" class="tab-content">
+      <div class="controls">
+        <select id="sort-algo">
+          <option value="quick">Quick Sort — O(n log n)</option>
+          <option value="merge">Merge Sort — O(n log n)</option>
+          <option value="heap">Heap Sort — O(n log n)</option>
+          <option value="insertion">Insertion Sort — O(n²)</option>
+          <option value="selection">Selection Sort — O(n²)</option>
+          <option value="bubble">Bubble Sort — O(n²)</option>
+        </select>
+        <label>Boyut: <input type="range" id="sort-size" min="15" max="100" value="50"></label>
+        <label>Hız: <input type="range" id="sort-speed" min="1" max="150" value="125"></label>
+        <button id="btn-new-array">Yeni Dizi</button>
+        <button id="btn-run-sort" class="primary">Sıralamayı Başlat</button>
+        <button id="btn-stop-sort" class="danger" disabled>Durdur</button>
+      </div>
+      <div id="bars-container"></div>
+      <div class="info-card" id="sort-info-card"></div>
+    </section>
+    <section id="race-section" class="tab-content">
+      <div class="controls">
+        <select id="race-algo-1">
+          <option value="quick" selected>Sol: Quick Sort — O(n log n)</option>
+          <option value="merge">Sol: Merge Sort — O(n log n)</option>
+          <option value="heap">Sol: Heap Sort — O(n log n)</option>
+          <option value="bubble">Sol: Bubble Sort — O(n²)</option>
+        </select>
+        <span class="vs-badge">VS</span>
+        <select id="race-algo-2">
+          <option value="bubble" selected>Sağ: Bubble Sort — O(n²)</option>
+          <option value="insertion">Sağ: Insertion Sort — O(n²)</option>
+          <option value="selection">Sağ: Selection Sort — O(n²)</option>
+          <option value="merge">Sağ: Merge Sort — O(n log n)</option>
+        </select>
+        <button id="btn-new-race">Yeni Ortak Dizi</button>
+        <button id="btn-run-race" class="primary">Yarışı Başlat</button>
+        <button id="btn-stop-race" class="danger" disabled>Durdur</button>
+      </div>
+      <div class="race-arena">
+        <div class="race-box">
+          <div class="race-header"><strong id="race-title-1">Quick Sort</strong><span>Adım: <b id="race-steps-1">0</b> | Durum: <b id="race-status-1">Hazır</b></span></div>
+          <div id="race-bars-1" class="race-bars"></div>
+        </div>
+        <div class="race-box">
+          <div class="race-header"><strong id="race-title-2">Bubble Sort</strong><span>Adım: <b id="race-steps-2">0</b> | Durum: <b id="race-status-2">Hazır</b></span></div>
+          <div id="race-bars-2" class="race-bars"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
